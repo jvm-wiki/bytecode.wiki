@@ -70,6 +70,49 @@ Where `#1` is the index of the `Hello` `CONSTANT_Utf8` within the constant pool.
 
 > Note: It wouldn't be very efficient to store the `Hello` constant 3 times, so instead the classfile only contains 1 and it is referenced by index.
 
+## What are descriptors?
+
+Descriptors are a way to describe type usage.
+When we want to get/set a field's value, or call a method, we must describe which method we want to call.
+Descriptors help us distingush between methods with identical names.
+When we have methods with identical names but different parameter types, we identify the method by using it's name and, descriptor.
+
+### Primitives
+
+Primitive types are given short descriptors, as they are commonly used and are the foundation of object types.
+
+- `B` - byte
+- `C` - char
+- `D` - double
+- `F` - float
+- `I` - int
+- `J` - long
+- `S` - short
+- `Z` - boolean
+
+There is also a void type (`V`) which can only be used to specify the return type for void methods.
+
+### Reference Types
+
+Reference types are class types which are represented by their fully qualified name.
+
+Here are some example reference type descriptors:
+- `Ljava/lang/String;` - type descriptor for `String`
+- `Ljava/lang/Object;` - type descriptor for `Object`
+
+### Array Types
+
+To represent arrays, we prepend the array's base descriptor (it's underlying type) with `[`, for each dimension.
+
+For example:
+- `[Ljava/lang/String;` - a 1 dimensional array of `String`s
+- `[[I` - a 2 dimensional array of `int`s
+
+Using the example code above, we reference the `println` method from `System.out`.<br>
+To make the `println` we need to first find the corresponding `println` with the parameter types we want to use.<br>
+In this case the parameter type will be a string, so we can locate `println` by using the descriptor `(Ljava/lang/String;)V`<br>
+We also reference the `out` field of the `System` class, the type descriptor for the field would be `Ljava/io/PrintStream;` (yields an instance of `PrintStream`).
+
 ## What are Attributes?
 
 Attributes are additional data which tell the JVM how to interpret the classfile's bytecode.<br>
@@ -123,6 +166,7 @@ Lets break the instruction set down into categories:
 
 #### Aritmetic Instructions
 Note: Byte & Short operations are packed into integer (`i` prefixed) instructions.<br>
+Each instruction yields it's corresponding type.
 
 - Addition Instructions
   - `iadd` `ladd` `fadd` `dadd`
