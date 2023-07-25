@@ -83,7 +83,7 @@ When we have methods with identical names but different parameter types, we iden
 
 ### Primitives
 
-Primitive types are given short descriptors, as they are commonly used and are the foundation of object types.
+Primitives, or base types are given short descriptors, as they are commonly used and are the foundation of object types.
 
 - `B` - byte
 - `C` - char
@@ -94,7 +94,7 @@ Primitive types are given short descriptors, as they are commonly used and are t
 - `S` - short
 - `Z` - boolean
 
-There is also a void type (`V`) which can only be used to specify the return type for void methods.
+There is also a void type (`V`) which can only be used to specify the return type for void methods. ([4.3.2](https://docs.oracle.com/javase/specs/jvms/se20/html/jvms-4.html#jvms-4.3.2), [4.3.3](https://docs.oracle.com/javase/specs/jvms/se20/html/jvms-4.html#jvms-4.3.3))
 
 ### Reference Types
 
