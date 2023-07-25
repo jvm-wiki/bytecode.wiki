@@ -40,8 +40,6 @@ There are various types of constant pool entires, here are some of them:
 - Represents a reference to a method of a class or interface.
 - Contains two entry index operands: the owner `CONSTANT_Class` and the `CONSTANT_NameAndType` of the method.
 
-### Here's an example:
-
 Consider the following code:
 ```java
 void main() {
