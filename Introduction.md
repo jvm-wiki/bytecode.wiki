@@ -96,7 +96,7 @@ Here is a list of attributes commonly found in classfiles:
 ## The `Code` Attribute
 
 The `Code` attribute is where you will find the useful information within a classfile.<br>
-It effectively determines the functionality of the classfile.
+It effectively determines the functionality of the class.
 
 When the `Code` attribute is placed within the `<clinit>` (static constructor) of a class, it's instructions will be executed when the class is loaded.  
 
