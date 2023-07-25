@@ -11,7 +11,7 @@ The statements and expressions are compiled into a class file, which contains a 
 
 ## What is a Constant Pool?
 
-A constant pool is a collection of constants within a class file.
+A constant pool is a collection of constants within a class file.<br>
 It stores them in a pool to efficiently store multiple references to the same constant throughout the class file.
 
 There are various types of constant pool entires, here are some of them:
@@ -100,7 +100,7 @@ It effectively determines the functionality of the classfile.
 
 When the `Code` attribute is placed within the `<clinit>` (static constructor) of a class, it's instructions will be executed when the class is loaded.  
 
-### The Instruction Set
+## The Instruction Set
 
 The JVM instruction set is pretty extensive, and offers a rich variety of ways to write a program.<br>
 The instruction set has 200 instructions as of Java 21, but this number is unlikely to change in future releases, as it is stable.
@@ -116,14 +116,13 @@ The stack frame stores information related to the method's call, including:
 The operand stack contains a list of 32 bit slots, which store values during the execution of a program.
 Long & Double operations are wide instructions, which take 2 slots on the operand stack (to store a 64 bit value, because slots are 32 bits).
 
-##### Definitions
+#### Definitions
 - TOS: the top of the (operand) stack
 
 Lets break the instruction set down into categories:
 
 #### Aritmetic Instructions
-##### Note:
-Byte & Short operations are packed into integer (`i` prefixed) instructions.<br>
+Note: Byte & Short operations are packed into integer (`i` prefixed) instructions.<br>
 
 - Addition Instructions
   - `iadd` `ladd` `fadd` `dadd`
