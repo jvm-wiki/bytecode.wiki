@@ -73,7 +73,7 @@ Where `#1` is the index of the `Hello` `CONSTANT_Utf8` within the constant pool.
 ## What are Attributes?
 
 Attributes are additional data which tell the JVM how to interpret the classfile's bytecode.<br>
-Some attributes are generated for debugging purposes, and may be ommited for obscurity, such as `Exceptions` & `SourceFile`.
+Some attributes are generated for debugging purposes, and may be ommited, for example `Exceptions` & `SourceFile`.
 
 Here is a list of attributes commonly found in classfiles:
 
