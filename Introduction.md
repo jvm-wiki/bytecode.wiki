@@ -16,29 +16,35 @@ It stores them in a pool to efficiently store multiple references to the same co
 
 There are various types of constant pool entires, here are some of them:
 
-#### UTF-8 Info - `CONSTANT_Utf8`
+#### UTF-8 Info
+Tag: `CONSTANT_Utf8`
+Spec: [4.4.7](https://docs.oracle.com/javase/specs/jvms/se20/html/jvms-4.html#jvms-4.4.7)
 - Represents a string of Unicode characters in UTF-8 format (used by entries).
 - Used to store string literals, field/method names, and descriptors.
 
-#### String Info - `CONSTANT_String`
+#### String Info
+Tag: `CONSTANT_String`
+Spec: [4.4.3](https://docs.oracle.com/javase/specs/jvms/se20/html/jvms-4.html#jvms-4.4.3)
 - Represents a string literal (used in code).
 - Contains the index to the UTF-8 entry constaining the actual string value.
 
-#### Name and Type Info - `CONSTANT_NameAndType`
+#### Name and Type Info
+Tag: `CONSTANT_NameAndType`
+Spec: [4.4.6](https://docs.oracle.com/javase/specs/jvms/se20/html/jvms-4.html#jvms-4.4.6)
 - Represents the name and descriptor of a field or method.
 - Contains two `CONSTANT_Utf8` index operands: the field/method name and the field/method descriptor.
 
-#### Class Info - `CONSTANT_Class`
+#### Class Info
+Tag: `CONSTANT_Class`
+Spec: [4.4.1](https://docs.oracle.com/javase/specs/jvms/se20/html/jvms-4.html#jvms-4.4.1)
 - Represents a class or interface name.
 - Contains an index to a UTF-8 entry in the constant pool, representing the fully qualified class name.
 
-#### Fieldref Info - `CONSTANT_Fieldref`
-- Represents a reference to a field of a class or interface.
-- Contains two entry index operands: the owner `CONSTANT_Class` and the `CONSTANT_NameAndType` of the field.
-
-#### Methodref Info - `CONSTANT_Methodref`:
-- Represents a reference to a method of a class or interface.
-- Contains two entry index operands: the owner `CONSTANT_Class` and the `CONSTANT_NameAndType` of the method.
+#### Reference info Info
+Tags: `CONSTANT_Fieldref`, `CONSTANT_Methodref`, `CONSTANT_InterfaceMethodref`
+Spec: [4.4.2](https://docs.oracle.com/javase/specs/jvms/se20/html/jvms-4.html#jvms-4.4.2)
+- Represents a reference to a field/method of a class or interface.
+- Contains two entry index operands: the owner `CONSTANT_Class` and the `CONSTANT_NameAndType` of the field/method.
 
 Consider the following code:
 ```java
