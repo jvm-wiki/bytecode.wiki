@@ -69,3 +69,71 @@ The bytecode for the method would look something like this:
 Where `#1` is the index of the `Hello` `CONSTANT_Utf8` within the constant pool.
 
 > Note: It wouldn't be very efficient to store the `Hello` constant 3 times, so instead the classfile only contains 1 and it is referenced by index.
+
+## What are Attributes?
+
+Attributes are additional data which tell the JVM how to interpret the classfile's bytecode.<br>
+Some attributes are generated for debugging purposes, and may be ommited for obscurity, such as `Exceptions` & `SourceFile`.
+
+Here is a list of attributes commonly found in classfiles:
+
+#### Source File Attribute - `SourceFile`
+- Indicates the source file name from which the class was compiled.
+- Used for determining the class name to print in stack traces.
+
+#### Code Attribute - `Code`
+- Contains the bytecode instructions of methods.
+- Contains exception handling information, local variable tables, and stack frame information.
+
+#### Constant Value Attribute - `ConstantValue`
+- Represents a constant value of a field.
+- Used to store the initial value of a constant field, which remains the same for all instances of the class.
+
+#### Exceptions Attribute - `Exceptions`
+- Lists the exceptions that a method may throw.
+- Helps the JVM determine the checked and unchecked exceptions thrown by a method.
+
+## The `Code` Attribute
+
+The `Code` attribute is where you will find the useful information within a classfile.<br>
+It effectively determines the functionality of the classfile.
+
+When the `Code` attribute is placed within the `<clinit>` (static constructor) of a class, it's instructions will be executed when the class is loaded.  
+
+### The Instruction Set
+
+The JVM instruction set is pretty extensive, and offers a rich variety of ways to write a program.<br>
+The instruction set has 200 instructions as of Java 21, but this number is unlikely to change in future releases, as it is stable.
+
+The instructions are ran in an interpreter, which can later be compiled by the JIT compiler to increase performance.
+
+When a method is executed, it is assigned a stack frame, also known as an activation record.<br>
+The stack frame stores information related to the method's call, including:
+- Local variables - allocated table of local variables for the method (including the arguments it's called with)
+- Operand stack - holds intermediate values and operands for the method's bytecode instructions
+- Control link - A reference to the previous stack frame, so that it can return to the calling method once execution is complete.
+
+The operand stack contains a list of 32 bit slots, which store values during the execution of a program.
+Long & Double operations are wide instructions, which take 2 slots on the operand stack (to store a 64 bit value, because slots are 32 bits).
+
+##### Definitions
+- TOS: the top of the (operand) stack
+
+Lets break the instruction set down into categories:
+
+#### Aritmetic Instructions
+##### Note:
+Byte & Short operations are packed into integer (`i` prefixed) instructions.<br>
+
+- Addition Instructions
+  - `iadd` `ladd` `fadd` `dadd`
+- Subtraction Instructions
+  - `isub` `lsub` `fsub` `dsub`
+- Multiplication Instructions
+  - `imul` `lmul` `fmul` `dmul`
+- Dividision Instructions - Divides the remainder of the 2 top values of the stack.
+  - `idiv` `ldiv` `fdiv` `ddiv`
+- Remainder Instructions - Computes the remainder of the 2 top values of the stack.
+  - `irem` `lrem` `frem` `drem`
+- Negation Instructions - Changes the sign of the TOS value.
+  - `ineg` `lneg` `fneg` `dneg`
